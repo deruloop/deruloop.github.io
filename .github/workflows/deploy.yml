@@ -37,9 +37,9 @@ jobs:
           npm -v
           npm run build -- --logLevel info
 
-      - name: Copy SPA fallback and CNAME into dist
+      - name: Write a page for every route, the SPA fallback and CNAME into dist
         run: |
-          if [ -f dist/index.html ]; then cp dist/index.html dist/404.html || true; fi
+          node scripts/write-route-pages.mjs
           if [ -f CNAME ]; then cp CNAME dist/CNAME || true; fi
 
       - name: Upload Pages artifact
