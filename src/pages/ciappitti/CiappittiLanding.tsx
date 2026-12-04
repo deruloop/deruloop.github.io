@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Cloud, Gift, Languages, Lock, Smartphone } from "lucide-react";
+import { Apple, Cloud, Gift, Languages, Lock, Smartphone } from "lucide-react";
 import "../../styles/ciappitti.css";
 import CiappittiBird from "./CiappittiBird";
 import ciappittiIcon from "@/assets/ciappitti-icon.png";
@@ -364,14 +364,19 @@ const divider = (
   </div>
 );
 
-function ComingSoon({ className = "" }: { className?: string }) {
+const APP_STORE_URL = "https://apps.apple.com/it/app/ciappitti/id6827985857";
+
+function AppStoreLink({ className = "" }: { className?: string }) {
   return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-full border border-[var(--ciappitti-accent)] px-4 py-2 text-sm font-semibold text-[var(--ciappitti-accent)] ${className}`}
+    <a
+      href={APP_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center gap-2 rounded-full bg-[var(--ciappitti-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 dark:text-zinc-950 ${className}`}
     >
-      <span className="h-2 w-2 rounded-full bg-[var(--ciappitti-accent)]" aria-hidden />
-      Coming soon to the App Store
-    </span>
+      <Apple className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+      Download on the App Store
+    </a>
   );
 }
 
@@ -418,7 +423,7 @@ export default function CiappittiLanding() {
             model and Private Cloud Compute, it&apos;s free, and it needs no account.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <ComingSoon />
+            <AppStoreLink />
             <a href="#name" className={`text-sm transition-colors hover:text-zinc-950 dark:hover:text-foreground ${muted}`}>
               Why the name? →
             </a>
@@ -526,9 +531,9 @@ export default function CiappittiLanding() {
       <section className="mx-auto max-w-5xl px-6 pb-32">
         <div className="flex flex-col items-center rounded-[2rem] bg-[var(--ciappitti-paper)] px-8 py-16 text-center">
           <CiappittiBird size={96} />
-          <h2 className="mt-8 text-4xl font-semibold tracking-tight md:text-5xl">Cip cip, almost there.</h2>
-          <p className={`mt-4 max-w-md text-base ${muted}`}>Free, on iPhone, in five languages.</p>
-          <ComingSoon className="mt-8 bg-white dark:bg-background" />
+          <h2 className="mt-8 text-4xl font-semibold tracking-tight md:text-5xl">Cip cip, it&apos;s out.</h2>
+          <p className={`mt-4 max-w-md text-base ${muted}`}>Free, on iPhone and iPad, in five languages.</p>
+          <AppStoreLink className="mt-8" />
         </div>
       </section>
 

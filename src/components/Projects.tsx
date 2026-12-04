@@ -77,11 +77,11 @@ const projects: Project[] = [
   },
   {
     title: "Ciappitti",
-    description: "A free, slightly wonky ChatGPT for iPhone, running on Apple's on-device model and Private Cloud Compute. Named after how my nephew says ChatGPT.",
+    description: "A free, slightly wonky ChatGPT for iPhone and iPad, running on Apple's on-device model and Private Cloud Compute. Named after how my nephew says ChatGPT.",
     image: ciappittiIcon,
     tags: ["SwiftUI", "iOS", "AI", "Swift", "CloudKit"],
+    appStore: "https://apps.apple.com/it/app/ciappitti/id6827985857",
     detailPage: "/ciappitti/",
-    comingSoon: true,
   },
   {
     title: "Raiu",
