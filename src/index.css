@@ -156,10 +156,19 @@ All colors MUST be HSL. The palette comes from the logo: cream, ink and gold.
 }
 
 @layer components {
-  /* The logo animation is drawn in ink. In dark mode the colours are
-     inverted, so the ink turns cream and the gold stays gold. */
+  /* The logo animation is drawn in ink on a transparent background. Some
+     devices (the iPhone Duo's Safari, Chrome on macOS with the HEVC file)
+     drop the transparency and show the white the encoder left under it.
+     Multiplying makes white take the page's colour, so no box shows either
+     way. In dark mode the colours are inverted, so the ink turns cream, the
+     gold stays gold and the white turns black, which screen blends away. */
+  .logo-animation {
+    mix-blend-mode: multiply;
+  }
+
   .dark .logo-animation {
     filter: invert(1) hue-rotate(180deg) sepia(0.12);
+    mix-blend-mode: screen;
   }
 
   /* Client logos in one quiet tone, so mixed brand colours don't compete. */
