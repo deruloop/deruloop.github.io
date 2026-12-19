@@ -91,7 +91,7 @@ const ComingSoonCard = ({ project }: { project: Project }) => (
 
 const Projects = () => {
   return (
-    <section id="work" aria-labelledby="work-title" className="scroll-mt-16 py-16 md:py-24">
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-16 pb-16 pt-6 md:pb-24 md:pt-10">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>

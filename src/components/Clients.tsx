@@ -63,7 +63,7 @@ const Clients = () => {
         Companies I've shipped apps with
       </h2>
 
-      <div className="fade-x group mt-8 overflow-hidden motion-reduce:hidden">
+      <div className="client-strip fade-x group mt-8 overflow-hidden motion-reduce:hidden">
         <ul className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
           {clients.map((client) => (
             <Logo key={client.name} client={client} />
@@ -74,7 +74,7 @@ const Clients = () => {
         </ul>
       </div>
 
-      <ul className="mx-auto mt-8 hidden max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-6 px-5 motion-reduce:flex">
+      <ul className="client-strip mx-auto mt-8 hidden max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-6 px-5 motion-reduce:flex">
         {clients.map((client) => (
           <Logo key={client.name} client={client} />
         ))}

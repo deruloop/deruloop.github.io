@@ -156,40 +156,45 @@ All colors MUST be HSL. The palette comes from the logo: cream, ink and gold.
 }
 
 @layer components {
-  /* The logo animation is drawn in ink on a transparent background. Some
-     devices (the iPhone Duo's Safari, Chrome on macOS with the HEVC file)
-     drop the transparency and show the white the encoder left under it.
-     Multiplying makes white take the page's colour, so no box shows either
-     way. In dark mode the colours are inverted, so the ink turns cream, the
-     gold stays gold and the white turns black, which screen blends away. */
-  .logo-animation {
-    mix-blend-mode: multiply;
-  }
-
+  /* The logo animation is drawn in ink. In dark mode the colours are
+     inverted, so the ink turns cream and the gold stays gold. */
   .dark .logo-animation {
     filter: invert(1) hue-rotate(180deg) sepia(0.12);
-    mix-blend-mode: screen;
   }
 
   /* Client logos in one quiet tone, so mixed brand colours don't compete. */
   .client-logo {
     filter: grayscale(1) contrast(1.1);
     opacity: 0.62;
-    mix-blend-mode: multiply;
   }
 
   .dark .client-logo {
     filter: grayscale(1) brightness(0) invert(1);
     opacity: 0.55;
-    mix-blend-mode: normal;
   }
 
-  /* A logo knocked out of a filled shape would turn into a solid block
-     above, so in dark mode it is inverted instead. */
+  /* The strip blends as a whole: the faded, moving strip is its own layer,
+     so a blend on a single logo would only mix with it, not the page.
+     Multiplying blends white away in light mode, screen blends black away
+     in dark mode. */
+  .client-strip {
+    mix-blend-mode: multiply;
+  }
+
+  .dark .client-strip {
+    mix-blend-mode: screen;
+  }
+
+  /* A logo knocked out of a filled shape: the shape is pushed to white,
+     which multiplying blends away, so only the name is left. In dark mode
+     it would turn into a solid block above, so it is inverted instead. */
+  .client-logo-knockout {
+    filter: grayscale(1) brightness(1.2) contrast(1.4);
+  }
+
   .dark .client-logo-knockout {
     filter: grayscale(1) invert(1) contrast(2.4);
     opacity: 0.6;
-    mix-blend-mode: screen;
   }
 
   .eyebrow {

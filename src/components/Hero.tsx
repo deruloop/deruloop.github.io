@@ -1,18 +1,7 @@
 import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
-import AutoplayVideo from "@/components/AutoplayVideo";
+import LogoAnimation from "@/components/LogoAnimation";
 import BlueskyIcon from "@/components/BlueskyIcon";
 import { appsOnTheStore } from "@/lib/projects";
-
-// The logo video is transparent. Safari (and every browser on iOS) only
-// renders alpha from HEVC; everything else from VP9 WebM. Chrome on macOS can
-// play the HEVC file but drops its alpha, so the pick is by engine rather
-// than by canPlayType. The opaque mp4 stays as a last-resort fallback.
-const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
-const isIOS =
-  /iPhone|iPad|iPod/.test(ua) ||
-  (/Macintosh/.test(ua) && typeof navigator !== "undefined" && navigator.maxTouchPoints > 1);
-const isSafari = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua);
-const useHevcLogo = isIOS || isSafari;
 
 const stats = [
   { value: "6+", label: "years building for iOS" },
@@ -40,17 +29,7 @@ const Hero = () => {
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,hsl(var(--accent)/0.14),hsl(var(--accent)/0.05)_42%,transparent_68%)]"
           />
-          <AutoplayVideo
-            aria-hidden
-            className="logo-animation relative h-48 w-48 object-contain sm:h-56 sm:w-56 md:h-80 md:w-80 lg:h-96 lg:w-96"
-          >
-            {useHevcLogo ? (
-              <source src="/logo-animation-hevc.mov" type='video/mp4; codecs="hvc1"' />
-            ) : (
-              <source src="/logo-animation.webm" type="video/webm" />
-            )}
-            <source src="/logo-animation.mp4" type="video/mp4" />
-          </AutoplayVideo>
+          <LogoAnimation className="h-48 w-48 sm:h-56 sm:w-56 md:h-80 md:w-80 lg:h-96 lg:w-96" />
         </div>
 
         <div className="order-2 text-center animate-in fade-in slide-in-from-bottom-2 duration-700 md:order-1 md:text-left">
