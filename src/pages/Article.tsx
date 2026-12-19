@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { getArticleBySlug } from "@/lib/articles";
-import TabSwitcher from "@/components/TabSwitcher";
+import SiteHeader from "@/components/SiteHeader";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, Calendar, Download, Tag } from "lucide-react";
@@ -242,7 +242,7 @@ const markdownComponents: Components = {
     const isInline = !className;
     if (isInline) {
       return (
-        <code className="bg-primary text-primary-foreground px-1.5 py-0.5 rounded text-sm font-mono" {...props}>
+        <code className="bg-primary text-primary-foreground dark:bg-muted dark:text-foreground px-1.5 py-0.5 rounded text-sm font-mono" {...props}>
           {children}
         </code>
       );
@@ -287,8 +287,8 @@ const markdownComponents: Components = {
         style={codeTheme}
         PreTag="pre"
         customStyle={{
-          background: "hsl(var(--primary))",
-          color: "hsl(var(--primary-foreground))",
+          background: "hsl(var(--code-background))",
+          color: "hsl(36 52% 91%)",
           padding: "1rem",
           borderRadius: "0.5rem",
           border: "1px solid hsl(var(--border))",
@@ -392,12 +392,10 @@ const Article = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Static (non-floating) tab switcher */}
-      <div className="flex justify-center pt-4 pb-2">
-        <TabSwitcher isStatic />
-      </div>
+      {/* Not sticky: the article has its own bar of sections at the bottom. */}
+      <SiteHeader sticky={false} />
 
-      <div className="container mx-auto px-4 pt-8 pb-16 max-w-3xl">
+      <div className="container mx-auto px-5 pt-6 pb-16 max-w-3xl">
         <button
           onClick={() => navigate("/articles")}
           className="flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-8"
@@ -440,7 +438,7 @@ const Article = () => {
 
         <h1 className="text-4xl font-bold mb-8">{article.title}</h1>
 
-        <div className="prose prose-neutral max-w-none prose-headings:text-foreground prose-headings:font-bold prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-foreground/80 prose-strong:text-foreground prose-a:text-accent prose-a:font-bold prose-a:no-underline hover:prose-a:underline prose-code:bg-primary prose-code:text-primary-foreground prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:font-mono prose-code:before:content-none prose-code:after:content-none prose-pre:bg-primary prose-pre:text-primary-foreground prose-pre:rounded-lg prose-pre:border prose-pre:border-border prose-pre:overflow-x-auto prose-img:rounded-2xl prose-img:border prose-img:border-border/60 prose-img:shadow-medium prose-img:my-6 prose-img:mx-auto prose-img:max-w-sm sm:prose-img:max-w-lg prose-img:w-auto prose-img:max-h-[40rem] prose-img:bg-card prose-img:p-2 sm:prose-img:p-3">
+        <div className="prose prose-neutral dark:prose-invert max-w-none prose-headings:text-foreground prose-headings:font-bold prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-foreground/80 prose-strong:text-foreground prose-a:text-accent prose-a:font-bold prose-a:no-underline hover:prose-a:underline prose-code:bg-primary prose-code:text-primary-foreground dark:prose-code:bg-muted dark:prose-code:text-foreground prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:font-mono prose-code:before:content-none prose-code:after:content-none prose-pre:bg-[hsl(var(--code-background))] prose-pre:text-[hsl(36_52%_91%)] prose-pre:rounded-lg prose-pre:border prose-pre:border-border prose-pre:overflow-x-auto prose-img:rounded-2xl prose-img:border prose-img:border-border/60 prose-img:shadow-medium prose-img:my-6 prose-img:mx-auto prose-img:max-w-sm sm:prose-img:max-w-lg prose-img:w-auto prose-img:max-h-[40rem] prose-img:bg-card prose-img:p-2 sm:prose-img:p-3">
           <ArticleBody content={body} enhanced={article.figures ?? false} />
         </div>
 
@@ -482,7 +480,7 @@ const Article = () => {
         </div>
 
         {trailingSpace && (
-          <div className="prose max-w-none">
+          <div className="prose dark:prose-invert max-w-none">
             <ArticleBody content={trailingSpace} enhanced={false} />
           </div>
         )}

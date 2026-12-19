@@ -1,6 +1,6 @@
 import { Article, getAllArticles } from "@/lib/articles";
 import { Link, useNavigate } from "react-router-dom";
-import TabSwitcher from "@/components/TabSwitcher";
+import SiteHeader from "@/components/SiteHeader";
 import { useMemo, useState } from "react";
 import { BookOpen, Calendar, ChevronDown, ChevronRight, FolderOpen, Sparkles, Tag } from "lucide-react";
 
@@ -133,9 +133,9 @@ const Articles = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <TabSwitcher />
+      <SiteHeader />
 
-      <div className="container mx-auto px-4 pt-24 pb-16 max-w-3xl">
+      <div className="container mx-auto px-5 pt-10 pb-16 max-w-3xl">
         <h1 className="text-4xl font-bold mb-2">Articles</h1>
         <p className="text-muted-foreground mb-3">
           Thoughts on iOS development, Swift, and mobile engineering, plus curated collections you can browse as mini-series.

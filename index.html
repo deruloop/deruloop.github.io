@@ -1,18 +1,47 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>iOS Developer Portfolio | Swift & SwiftUI Expert</title>
-    <meta name="description" content="Professional iOS developer portfolio showcasing beautiful mobile applications built with Swift and SwiftUI. View featured projects, skills, and experience." />
-    <meta name="author" content="iOS Developer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Cristiano Calicchia · iOS Developer</title>
+    <meta name="description" content="Cristiano Calicchia is an iOS and Android developer in Italy building apps with Swift, SwiftUI and Kotlin: Konuq, Packd, Exoreader, Raviolo, Ciappitti and more." />
+    <meta name="author" content="Cristiano Calicchia" />
 
-    <meta property="og:title" content="iOS Developer Portfolio | Swift & SwiftUI Expert" />
-    <meta property="og:description" content="Professional iOS developer portfolio showcasing beautiful mobile applications built with Swift and SwiftUI." />
+    <!-- The site has its own light and dark themes. Saying so stops Safari and
+         Chrome from darkening the light theme on their own. -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F4ECDF" />
+    <script>
+      // Follow the system appearance before the first paint, so there is no
+      // flash of the wrong theme. Pages style dark mode with the .dark class.
+      // Pages designed only in light (Packd, Raviolo) stay light.
+      (function () {
+        var query = window.matchMedia("(prefers-color-scheme: dark)");
+        var lightOnly = function () {
+          return /^\/(packd|raviolo)(\/|$)/.test(location.pathname);
+        };
+        var apply = function () {
+          var dark = query.matches && !lightOnly();
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", dark ? "#0D1619" : lightOnly() ? "#FFFFFF" : "#F4ECDF");
+        };
+        window.__applyTheme = apply;
+        apply();
+        query.addEventListener("change", apply);
+      })();
+    </script>
+
+    <meta property="og:title" content="Cristiano Calicchia · iOS Developer" />
+    <meta property="og:description" content="iOS and Android developer in Italy building apps with Swift, SwiftUI and Kotlin." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://deruloop.dev/" />
 
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@deruloop" />
   </head>
 
   <body>

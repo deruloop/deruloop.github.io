@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import AutoplayVideo from "@/components/AutoplayVideo";
-import TabSwitcher from "@/components/TabSwitcher";
+import SiteHeader from "@/components/SiteHeader";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { getAllUpdates } from "@/lib/updates";
 import { cn } from "@/lib/utils";
@@ -32,7 +32,7 @@ const markdownComponents: Components = {
 };
 
 const proseClasses =
-  "prose prose-neutral max-w-none prose-h3:mb-1 prose-h3:mt-6 prose-h3:text-base prose-h3:font-semibold prose-h3:text-foreground first:prose-h3:mt-0 prose-p:text-foreground/80 prose-strong:text-foreground prose-a:font-semibold prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-ul:my-1 prose-li:my-0.5 prose-li:text-foreground/80 prose-li:marker:text-accent prose-code:font-medium prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none";
+  "prose prose-neutral dark:prose-invert max-w-none prose-h3:mb-1 prose-h3:mt-6 prose-h3:text-base prose-h3:font-semibold prose-h3:text-foreground first:prose-h3:mt-0 prose-p:text-foreground/80 prose-strong:text-foreground prose-a:font-semibold prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-ul:my-1 prose-li:my-0.5 prose-li:text-foreground/80 prose-li:marker:text-accent prose-code:font-medium prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none";
 
 const Markdown = ({ children }: { children: string }) => (
   <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
@@ -52,9 +52,9 @@ const Updates = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <TabSwitcher />
+      <SiteHeader />
 
-      <div className="container mx-auto px-4 pt-24 pb-16 max-w-3xl">
+      <div className="container mx-auto px-5 pt-10 pb-16 max-w-3xl">
         <h1 className="text-4xl font-bold mb-2">Updates</h1>
         <p className="text-muted-foreground mb-10">What changed across my apps, month by month.</p>
 

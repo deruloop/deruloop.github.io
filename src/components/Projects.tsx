@@ -1,256 +1,129 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Github, Clock } from "lucide-react";
-import packd from "@/assets/packd.png";
-import exoreaderIcon from "@/assets/exoreader-icon.png";
-import voltaSdkImage from "@/assets/voltasdk-icon.svg";
-import ravioloIcon from "@/assets/raviolo-icon.png";
-import konuqIcon from "@/assets/konuq-icon.png";
-import raiuIcon from "@/assets/raiu-icon.png";
-import ciappittiIcon from "@/assets/ciappitti-icon.png";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { inDevelopmentProjects, isInternal, shippedProjects, type Project } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
-type Project = {
-  title: string;
-  description: string;
-  image: string;
-  tags: string[];
-  github?: string;
-  appStore?: string;
-  website?: string;
-  websiteLabel?: string;
-  links?: { label: string; href: string }[];
-  detailPage?: string;
-  comingSoon?: boolean;
-};
-
-// Exoreader is in Play Store testing. On the web, send people to the tester
-// opt-in page; on an Android device, open the Play Store listing directly.
-const exoreaderPlayUrl =
-  typeof navigator !== "undefined" && /android/i.test(navigator.userAgent)
-    ? "https://play.google.com/store/apps/details?id=dev.deruloop.exoreader"
-    : "https://play.google.com/apps/testing/dev.deruloop.exoreader";
-
-const projects: Project[] = [
-  {
-    title: "Konuq",
-    description: "A note-taking app that lets you publish custom hubs of notes to the web. Organize your thinking, then share it as your own space.",
-    image: konuqIcon,
-    tags: ["SwiftUI", "iOS", "AI", "KMP", "Swift", "Android", "Kotlin"],
-    appStore: "https://apps.apple.com/it/app/konuq/id6766824990",
-    detailPage: "https://konuq.app",
-  },
-  {
-    title: "Packd",
-    description: "Trip organizer, packing list manager and more! With AI integration and VisionOS support.",
-    image: packd,
-    tags: ["SwiftUI", "CloudKit", "VisionOS", "AI"],
-    appStore: "https://apps.apple.com/it/app/packd/id6593688485",
-    detailPage: "/packd/",
-  },
-  {
-    title: "Exoreader",
-    description: "A calm, chronological reader for Bluesky. No algorithm. No noise. Just the posts, in order.",
-    image: exoreaderIcon,
-    tags: ["SwiftUI", "iOS", "macOS", "Android", "Kotlin"],
-    detailPage: "/exoreader/",
-    links: [
-      { label: "App Store", href: "https://apps.apple.com/it/app/exoreader/id6787238142" },
-      { label: "Google Play", href: exoreaderPlayUrl },
-    ],
-  },
-  {
-    title: "VoltaSDK",
-    description: "A Swift SDK that decides which AI model should answer each call, preferring on-device when possible and falling back with privacy-aware rules.",
-    image: voltaSdkImage,
-    tags: ["Swift", "AI", "SDK", "iOS"],
-    website: "https://github.com/deruloop/VoltaSDK",
-    websiteLabel: "GitHub Repo",
-    detailPage: "https://github.com/deruloop/VoltaSDK",
-  },
-  {
-    title: "Raviolo",
-    description: "An AI-first meal companion. Smart shopping lists by aisle, a home for every recipe, and instant dish ideas when the fridge feels uninspired.",
-    image: ravioloIcon,
-    tags: ["SwiftUI", "iOS", "AI", "KMP", "Swift", "Android", "Kotlin"],
-    appStore: "https://apps.apple.com/it/app/raviolo/id6816085710",
-    detailPage: "/raviolo/",
-  },
-  {
-    title: "Ciappitti",
-    description: "A free, slightly wonky ChatGPT for iPhone and iPad, running on Apple's on-device model and Private Cloud Compute. Named after how my nephew says ChatGPT.",
-    image: ciappittiIcon,
-    tags: ["SwiftUI", "iOS", "AI", "Swift", "CloudKit"],
-    appStore: "https://apps.apple.com/it/app/ciappitti/id6827985857",
-    detailPage: "/ciappitti/",
-  },
-  {
-    title: "Raiu",
-    description: "An AI fitness tracker and personal trainer. Custom training plans, guided exercises, and progress worth sharing.",
-    image: raiuIcon,
-    tags: ["SwiftUI", "iOS", "AI", "KMP", "Swift", "Android", "Kotlin"],
-    comingSoon: true,
-  },
-];
-
-const shippedProjects = projects.filter((p) => !p.comingSoon);
-const inDevelopmentProjects = projects.filter((p) => p.comingSoon);
-
-const ProjectCard = ({ project }: { project: Project }) => {
-  // An app still in development opens its page once it has one.
-  const clickable = !!project.detailPage;
-  return (
-            <Card
-              className={
-                "group overflow-hidden transition-all duration-300 border-2 " +
-                (clickable ? "hover:shadow-large cursor-pointer" : "cursor-default")
-              }
-              onClick={clickable ? () => window.open(project.detailPage, '_blank') : undefined}
-              aria-disabled={!clickable || undefined}
-            >
-              <div className="flex flex-col md:flex-row">
-                <div className="relative overflow-hidden bg-gradient-to-br from-primary/5 to-primary/10 p-6 md:w-1/3 flex items-center justify-center">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className={
-                      "w-32 rounded-xl shadow-large transition-transform duration-500 " +
-                      (clickable ? "group-hover:scale-105" : "")
-                    }
-                  />
-                </div>
-
-                <div className="md:w-2/3 flex flex-col">
-                  <CardHeader className="pb-3">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <CardTitle className="text-xl">{project.title}</CardTitle>
-                      {project.comingSoon && (
-                        <span className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-                          Coming soon
-                        </span>
-                      )}
-                    </div>
-                    <CardDescription className="text-sm">
-                      {project.description}
-                    </CardDescription>
-                  </CardHeader>
-
-                  <CardContent className="space-y-3 pt-0">
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag, tagIndex) => (
-                        <Badge key={tagIndex} className="text-xs bg-accent text-accent-foreground border-transparent">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap gap-x-4 gap-y-2">
-                      {project.comingSoon && (
-                        <span className="flex items-center gap-2 text-sm text-muted-foreground/60 cursor-not-allowed select-none">
-                          <Clock className="h-4 w-4" />
-                          In development
-                        </span>
-                      )}
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <Github className="h-4 w-4" />
-                          Code
-                        </a>
-                      )}
-                      {project.appStore && (
-                        <a
-                          href={project.appStore}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                          App Store
-                        </a>
-                      )}
-                      {project.website && (
-                        <a
-                          href={project.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                          {project.websiteLabel ?? "Website"}
-                        </a>
-                      )}
-                      {project.links?.map((link) => (
-                        <a
-                          key={link.label}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                          {link.label}
-                        </a>
-                      ))}
-                    </div>
-                  </CardContent>
-                </div>
-              </div>
-            </Card>
+/** The card's title links to the app's page and stretches over the whole card. */
+const TitleLink = ({ project }: { project: Project }) => {
+  const className =
+    "rounded-sm outline-none after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring";
+  if (!project.detailPage) return <>{project.title}</>;
+  return isInternal(project.detailPage) ? (
+    <Link to={project.detailPage} className={className}>
+      {project.title}
+    </Link>
+  ) : (
+    <a href={project.detailPage} target="_blank" rel="noopener noreferrer" className={className}>
+      {project.title}
+    </a>
   );
 };
 
-const GroupHeading = ({ label, primary = false }: { label: string; primary?: boolean }) => (
-  <div className="flex items-center gap-4">
-    <span
-      className={
-        primary
-          ? "flex items-center gap-2 text-base font-bold uppercase tracking-[0.2em] text-foreground"
-          : "text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"
-      }
+const ProjectCard = ({ project }: { project: Project }) => {
+  const clickable = !!project.detailPage;
+  return (
+    <article
+      className={cn(
+        "group relative flex flex-col rounded-[1.75rem] border border-border/80 bg-card p-6 shadow-soft transition duration-300",
+        clickable && "hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-large",
+      )}
     >
-      {primary && <span className="live-pulse h-2 w-2 rounded-full" aria-hidden />}
-      {label}
-    </span>
-    <div className={"h-px flex-1 " + (primary ? "bg-primary/40" : "bg-border")} />
-  </div>
+      <div className="flex items-start justify-between gap-4">
+        <img
+          src={project.image}
+          alt=""
+          loading="lazy"
+          className="h-16 w-16 rounded-[22.5%] object-cover shadow-medium ring-1 ring-black/5"
+        />
+        {clickable && (
+          <ArrowUpRight
+            aria-hidden
+            className="h-5 w-5 text-muted-foreground opacity-0 transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+          />
+        )}
+      </div>
+
+      <h3 className="mt-5 text-lg font-semibold tracking-tight">
+        <TitleLink project={project} />
+      </h3>
+      <p className="mt-2 flex-1 text-pretty text-[15px] leading-relaxed text-muted-foreground">{project.description}</p>
+
+      <p className="mt-5 text-xs font-medium text-muted-foreground/90">{project.tags.join(" · ")}</p>
+
+      {project.links.length > 0 && (
+        // Above the stretched title link, so these stay clickable on their own.
+        <div className="relative z-10 mt-4 flex flex-wrap gap-2">
+          {project.links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-border bg-background/60 px-3 text-xs font-medium transition hover:border-foreground/30 hover:bg-background"
+            >
+              {link.label}
+              <ArrowUpRight aria-hidden className="h-3.5 w-3.5 text-muted-foreground" />
+            </a>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+};
+
+const ComingSoonCard = ({ project }: { project: Project }) => (
+  <article className="flex flex-col gap-4 rounded-[1.75rem] border border-dashed border-border bg-card/50 p-6 sm:flex-row sm:items-center">
+    <img
+      src={project.image}
+      alt=""
+      loading="lazy"
+      className="h-14 w-14 shrink-0 rounded-[22.5%] object-cover shadow-soft ring-1 ring-black/5"
+    />
+    <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
+        <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">In development</span>
+      </div>
+      <p className="mt-1 text-pretty text-[15px] leading-relaxed text-muted-foreground">{project.description}</p>
+    </div>
+  </article>
 );
 
 const Projects = () => {
   return (
-    <section id="projects" className="pt-2 pb-24 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center space-y-4 mb-16">
-          <h2 className="text-4xl md:text-4xl font-bold">Personal Projects</h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A selection of apps, tools, and developer products I&apos;ve built across Apple platforms.
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-16 py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow flex items-center gap-2">
+              <span className="live-pulse h-1.5 w-1.5 rounded-full" aria-hidden />
+              In production
+            </p>
+            <h2 id="work-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Apps I've made
+            </h2>
+          </div>
+          <p className="max-w-md text-pretty text-muted-foreground">
+            Apps, tools and developer products I design, build and ship myself, on Apple platforms and Android.
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto space-y-12">
-          <div className="space-y-6">
-            <GroupHeading label="In production" primary />
-            {shippedProjects.map((project) => (
-              <ProjectCard key={project.title} project={project} />
-            ))}
-          </div>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {shippedProjects.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
 
-          {inDevelopmentProjects.length > 0 && (
-            <div className="space-y-6">
-              <GroupHeading label="In development" />
+        {inDevelopmentProjects.length > 0 && (
+          <div className="mt-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Coming next</p>
+            <div className="mt-4 grid gap-4">
               {inDevelopmentProjects.map((project) => (
-                <ProjectCard key={project.title} project={project} />
+                <ComingSoonCard key={project.title} project={project} />
               ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );

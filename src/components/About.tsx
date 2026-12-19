@@ -1,78 +1,62 @@
-import { Card, CardContent } from "@/components/ui/card";
+const skills = [
+  "Swift",
+  "SwiftUI",
+  "UIKit",
+  "Combine",
+  "Swift Concurrency",
+  "Core Data",
+  "CloudKit",
+  "visionOS",
+  "Kotlin Multiplatform",
+  "On-device AI",
+  "REST & GraphQL",
+  "Firebase",
+  "Performance",
+  "Human Interface Guidelines",
+];
 
 const About = () => {
   return (
-    <section id="about" className="py-24 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center space-y-4 mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold">About Me</h2>
-            <p className="text-xl text-muted-foreground">
-              Passionate about creating exceptional mobile experiences
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-16 border-y border-border/70 bg-card/40 py-16 md:py-24">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-16">
+        <div className="overflow-hidden rounded-[1.75rem] border border-border/80 bg-muted shadow-medium">
+          <img
+            src="/about-photo.jpg"
+            alt="Cristiano Calicchia"
+            className="aspect-[16/10] h-full w-full object-cover object-center lg:aspect-[4/3]"
+            loading="lazy"
+          />
+        </div>
+
+        <div>
+          <p className="eyebrow">About</p>
+          <h2 id="about-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Clean code, thoughtful design, apps that feel natural.
+          </h2>
+          <div className="mt-6 space-y-4 text-pretty text-[17px] leading-relaxed text-muted-foreground">
+            <p>
+              I'm an iOS developer with a passion for creating beautiful, intuitive applications that people love. I
+              work mostly in Swift and SwiftUI, and I care about apps that combine elegant design with robust
+              functionality.
+            </p>
+            <p>
+              My approach emphasizes clean code, thoughtful architecture and attention to detail. The best apps are
+              the ones that feel natural to use and solve real problems. When I'm not coding, I'm exploring the latest
+              Apple platforms, contributing to open source or writing about what I learn.
             </p>
           </div>
 
-          <Card className="border-2 overflow-hidden">
-            <CardContent className="p-0">
-              {/* Horizontal photo banner — landscape orientation used full width */}
-              <div className="relative w-full aspect-[16/9] md:aspect-[16/7] overflow-hidden bg-muted">
-                <img
-                  src="/about-photo.jpg"
-                  alt="Cristiano Calicchia"
-                  className="w-full h-full object-cover object-center"
-                  loading="lazy"
-                />
-              </div>
-
-              {/* Text */}
-              <div className="p-8 md:p-12 space-y-6">
-                <div className="space-y-1">
-                  <h3 className="text-2xl font-bold text-foreground">
-                    Cristiano Calicchia
-                  </h3>
-                  <p className="text-sm text-muted-foreground uppercase tracking-wide">
-                    iOS Developer — Based in Italy
-                  </p>
-                </div>
-
-                <p className="text-lg leading-relaxed text-foreground">
-                  I'm an iOS developer with a passion for creating beautiful, intuitive applications
-                  that users love. With expertise in Swift and SwiftUI, I focus on building apps that
-                  combine elegant design with robust functionality.
-                </p>
-
-                <p className="text-lg leading-relaxed text-foreground">
-                  My approach to development emphasizes clean code, thoughtful architecture, and
-                  attention to detail. I believe the best apps are those that feel natural to use
-                  and solve real problems for their users.
-                </p>
-
-                <p className="text-lg leading-relaxed text-foreground">
-                  When I'm not coding, you'll find me exploring the latest iOS features, contributing
-                  to open source projects, or sharing knowledge with the developer community.
-                </p>
-              </div>
-
-              {/* Experience Highlights — full width */}
-              <div className="p-8 md:p-12 pt-0 border-t border-border">
-                <h3 className="text-xl font-semibold mb-4 mt-6">Experience Highlights</h3>
-                <ul className="space-y-3 text-muted-foreground">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-3 mt-1">▹</span>
-                    <span>5+ years of professional iOS development experience</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-3 mt-1">▹</span>
-                    <span>Worked with 10+ companies with app in production on the App Store</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-3 mt-1">▹</span>
-                    <span>Strong focus on performance optimization and user experience</span>
-                  </li>
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
+          <h3 className="mt-8 text-sm font-semibold">What I work with</h3>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {skills.map((skill) => (
+              <li
+                key={skill}
+                className="rounded-full border border-border bg-background/70 px-3 py-1 text-[13px] font-medium text-foreground/80"
+              >
+                {skill}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

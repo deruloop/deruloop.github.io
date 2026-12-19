@@ -7,159 +7,78 @@ import isybank from "@/assets/isy.png";
 import telepass from "@/assets/telepass.png";
 import piksel from "@/assets/piksel.png";
 import hoc from "@/assets/hoc.png";
-import { Building2, Smartphone, Globe, Zap, Cloud, Code } from "lucide-react";
 
 type Client = {
   name: string;
-  logo: string; // URL importato (png, svg, ecc.)
+  logo: string;
   url: string;
+  /** Height in px: the files carry different amounts of padding, so each logo is tuned to look the same size. */
   height: number;
-  width: number;
+  /** The name is cut out of a filled shape. */
+  knockout?: boolean;
 };
 
 const clients: Client[] = [
-  { name: "NuanceAudio", logo: nuance, url: "https://www.nuanceaudio.com/it-it", height: 12, width: 80 },
-  { name: "IntesaSanpaolo", logo: intesa, url: "https://www.intesasanpaolo.com", height: 8, width: 100 },
-  { name: "Reply", logo: reply, url: "https://www.reply.com/it", height: 12, width: 60 },
-  { name: "Hoc", logo: hoc, url: "https://houseofcreators.com", height: 12, width: 60 },
-  { name: "Opentech", logo: opentech, url: "https://opentech.com", height: 12, width: 80 },
-  { name: "Spindox", logo: spindox, url: "https://makeamark.spindox.it", height: 12, width: 80 },
-  { name: "Isybank", logo: isybank, url: "https://www.isybank.com/it/", height: 8, width: 60 },
-  { name: "Telepass", logo: telepass, url: "https://www.telepass.com/it", height: 8, width: 60 },
-  { name: "Piksel", logo: piksel, url: "https://piksel.com", height: 8, width: 60 },
+  { name: "Intesa Sanpaolo", logo: intesa, url: "https://www.intesasanpaolo.com", height: 22 },
+  { name: "Telepass", logo: telepass, url: "https://www.telepass.com/it", height: 26, knockout: true },
+  { name: "Nuance Audio", logo: nuance, url: "https://www.nuanceaudio.com/it-it", height: 30 },
+  { name: "Reply", logo: reply, url: "https://www.reply.com/it", height: 30 },
+  { name: "isybank", logo: isybank, url: "https://www.isybank.com/it/", height: 20 },
+  { name: "Spindox", logo: spindox, url: "https://makeamark.spindox.it", height: 30 },
+  { name: "Piksel", logo: piksel, url: "https://piksel.com", height: 24 },
+  { name: "Opentech", logo: opentech, url: "https://opentech.com", height: 28 },
+  { name: "House of Creators", logo: hoc, url: "https://houseofcreators.com", height: 38 },
 ];
 
-const clientsReverse: Client[] = [
-  { name: "Spindox", logo: spindox, url: "https://makeamark.spindox.it", height: 12, width: 80 },
-  { name: "Isybank", logo: isybank, url: "https://www.isybank.com/it/", height: 8, width: 60 },
-  { name: "Telepass", logo: telepass, url: "https://www.telepass.com/it", height: 8, width: 60 },
-  { name: "Piksel", logo: piksel, url: "https://piksel.com", height: 8, width: 60 },
-  { name: "Hoc", logo: hoc, url: "https://houseofcreators.com", height: 12, width: 60 },
-  { name: "Reply", logo: reply, url: "https://www.reply.com/it", height: 12, width: 60 },
-  { name: "Opentech", logo: opentech, url: "https://opentech.com", height: 12, width: 80 },
-  { name: "NuanceAudio", logo: nuance, url: "https://www.nuanceaudio.com/it-it", height: 12, width: 80 },
-  { name: "IntesaSanpaolo", logo: intesa, url: "https://www.intesasanpaolo.com", height: 8, width: 100 },
-];
+const Logo = ({ client, hidden = false }: { client: Client; hidden?: boolean }) => (
+  <li className="flex shrink-0 items-center pr-12 sm:pr-16" aria-hidden={hidden || undefined}>
+    <a
+      href={client.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={hidden ? -1 : undefined}
+      className="block rounded transition-opacity hover:opacity-100 [&:hover>img]:opacity-100"
+    >
+      <img
+        src={client.logo}
+        alt={client.name}
+        style={{ height: client.height }}
+        className={`client-logo ${client.knockout ? "client-logo-knockout" : ""} w-auto max-w-[150px] object-contain transition-opacity`}
+        loading="lazy"
+        draggable={false}
+      />
+    </a>
+  </li>
+);
 
+/**
+ * The companies I've shipped with, scrolling as one endless strip. The list
+ * is drawn twice and moved by exactly half its width, so the loop has no
+ * seam. With reduced motion it sits still and wraps instead.
+ */
 const Clients = () => {
   return (
-    <section id="clients" className="py-16 overflow-hidden bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold">Trusted by Companies</h2>
-          <p className="text-muted-foreground mt-2">
-            Working with leading organizations worldwide
-          </p>
-        </div>
+    <section id="clients" aria-labelledby="clients-title" className="py-14 md:py-16">
+      <h2 id="clients-title" className="px-5 text-center text-sm font-medium text-muted-foreground">
+        Companies I've shipped apps with
+      </h2>
 
-        <div className="relative">
-          <div className="flex animate-scroll-horizontal-mobile sm:animate-scroll-horizontal hover:pause">
-            {/* First set of logos */}
-            {clients.map((client, index) => (
-              <a
-                key={`first-${index}`}
-                href={client.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-shrink-0 mx-8 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity"
-              >
-                <img
-                  src={client.logo}
-                  alt={client.name}
-                  className={`h-${client.height} w-${client.width} object-contain`}
-                />
-              </a>
-            ))}
-            {/* Duplicate for infinite scroll */}
-            {clients.map((client, index) => (
-              <a
-                key={`second-${index}`}
-                href={client.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-shrink-0 mx-8 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity"
-              >
-                <img
-                  src={client.logo}
-                  alt={client.name}
-                  className={`h-${client.height} w-${client.width} object-contain`}
-                />
-              </a>
-            ))}
-            {/* Duplicate for infinite scroll */}
-            {clients.map((client, index) => (
-              <a
-                key={`third-${index}`}
-                href={client.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-shrink-0 mx-8 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity"
-              >
-                <img
-                  src={client.logo}
-                  alt={client.name}
-                  className={`h-${client.height} w-${client.width} object-contain`}
-                />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative mt-16">
-          <div className="relative">
-            <div className="flex animate-scroll-horizontal-mobile-reverse sm:animate-scroll-horizontal-reverse hover:pause">
-              {clientsReverse.map((client, index) => (
-                <a
-                  key={`first-${index}`}
-                  href={client.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-shrink-0 mx-8 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity"
-                >
-                  <img
-                    src={client.logo}
-                    alt={client.name}
-                    className={`h-${client.height} w-${client.width} object-contain`}
-                  />
-                </a>
-              ))}
-              {/* Duplicate for infinite scroll */}
-              {clientsReverse.map((client, index) => (
-                <a
-                  key={`second-${index}`}
-                  href={client.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-shrink-0 mx-8 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity"
-                >
-                  <img
-                    src={client.logo}
-                    alt={client.name}
-                    className={`h-${client.height} w-${client.width} object-contain`}
-                  />
-                </a>
-              ))}
-              {/* Duplicate for infinite scroll */}
-              {clientsReverse.map((client, index) => (
-                <a
-                  key={`third-${index}`}
-                  href={client.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-shrink-0 mx-8 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity"
-                >
-                  <img
-                    src={client.logo}
-                    alt={client.name}
-                    className={`h-${client.height} w-${client.width} object-contain`}
-                  />
-                </a>
-              ))}
-
-            </div>
-          </div>
-        </div>
+      <div className="fade-x group mt-8 overflow-hidden motion-reduce:hidden">
+        <ul className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
+          {clients.map((client) => (
+            <Logo key={client.name} client={client} />
+          ))}
+          {clients.map((client) => (
+            <Logo key={`${client.name}-again`} client={client} hidden />
+          ))}
+        </ul>
       </div>
+
+      <ul className="mx-auto mt-8 hidden max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-6 px-5 motion-reduce:flex">
+        {clients.map((client) => (
+          <Logo key={client.name} client={client} />
+        ))}
+      </ul>
     </section>
   );
 };

@@ -1,62 +1,55 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Mail } from "lucide-react";
-import { contactLinks, isExternal, spansRow } from "@/lib/contacts";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { contactLinks, isExternal } from "@/lib/contacts";
+
+const email = contactLinks.find((link) => link.label === "Email")!;
+const elsewhere = contactLinks.filter((link) => link !== email);
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-24">
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="space-y-4 mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold">Let's Connect</h2>
-            <p className="text-xl text-muted-foreground">
-              Have a project in mind? Let's discuss how we can work together.
-            </p>
-          </div>
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 pb-16 md:pb-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="relative overflow-hidden rounded-[2rem] bg-panel px-6 py-12 text-panel-foreground shadow-large dark:ring-1 dark:ring-border sm:px-12 md:py-16">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/25 blur-3xl"
+          />
+          <div className="relative grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-panel-foreground/60">Contact</p>
+              <h2 id="contact-title" className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+                Have a project in mind? Let's talk.
+              </h2>
+              <p className="mt-4 max-w-md text-pretty text-panel-foreground/70">
+                Whether it's an app, a collaboration or a question about Swift, my inbox is open.
+              </p>
+              <a
+                href={email.href}
+                className="mt-8 inline-flex h-12 max-w-full items-center gap-2 rounded-full bg-panel-foreground px-6 text-[15px] font-medium text-panel transition hover:opacity-90"
+              >
+                <Mail className="h-4 w-4 shrink-0" />
+                <span className="truncate">{email.detail}</span>
+              </a>
+            </div>
 
-          <Card className="border-2">
-            <CardContent className="p-8 md:p-12 space-y-8">
-              <div className="grid md:grid-cols-2 gap-6">
-                {contactLinks.map(({ label, detail, href, icon: Icon }, i) => (
+            <ul className="grid gap-2 min-[480px]:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+              {elsewhere.map(({ label, detail, href, icon: Icon }) => (
+                <li key={label}>
                   <a
-                    key={label}
                     href={href}
                     {...(isExternal(href) && { target: "_blank", rel: "noopener noreferrer" })}
-                    className={`group ${spansRow(i) ? "md:col-span-2" : ""}`}
+                    className="group flex items-center gap-3 rounded-2xl border border-panel-foreground/15 px-4 py-3 transition hover:border-panel-foreground/35 hover:bg-panel-foreground/5"
                   >
-                    <div className="p-4 rounded-lg border-2 hover:border-primary transition-all duration-300 hover:shadow-medium flex items-center gap-3">
-                      <Icon className="h-6 w-6 text-primary flex-shrink-0" />
-                      <div className="text-left">
-                        <p className="font-semibold text-sm">{label}</p>
-                        <p className="text-xs text-muted-foreground group-hover:text-foreground transition-colors">
-                          {detail}
-                        </p>
-                      </div>
-                    </div>
+                    <Icon className="h-5 w-5 shrink-0 text-panel-foreground/80" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold">{label}</span>
+                      <span className="block truncate text-xs text-panel-foreground/60">{detail}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-panel-foreground/50 transition group-hover:text-panel-foreground" />
                   </a>
-                ))}
-              </div>
-              <a
-                    href="mailto:cristiano@calicchia.dev"
-                    className="group"
-                  >
-              <div className="pt-6">
-                <Button 
-                  size="lg"
-                  className="text-lg px-8 py-6"
-                >
-                  <Mail className="mr-2 h-5 w-5" />
-                  Send Me a Message
-                </Button>
-              </div>
-              </a>
-            </CardContent>
-          </Card>
-
-          {/* <p className="text-muted-foreground mt-12">
-            Currently available for freelance opportunities and collaborations
-          </p> */}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

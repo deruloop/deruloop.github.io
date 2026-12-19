@@ -46,6 +46,10 @@ export default {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
+        panel: {
+          DEFAULT: "hsl(var(--panel))",
+          foreground: "hsl(var(--panel-foreground))",
+        },
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
@@ -60,10 +64,6 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-      },
-      backgroundImage: {
-        'gradient-primary': 'var(--gradient-primary)',
-        'gradient-hero': 'var(--gradient-hero)',
       },
       boxShadow: {
         'soft': 'var(--shadow-soft)',
@@ -95,47 +95,15 @@ export default {
             height: "0",
           },
         },
-        "scroll-horizontal": {
-          "0%": {
-            transform: "translateX(0)",
-          },
-          "100%": {
-            transform: "translateX(-100%)",
-          },
-        },
-        "scroll-horizontal-mobile": {
-          "0%": {
-            transform: "translateX(0)",
-          },
-          "100%": {
-            transform: "translateX(-200%)",
-          },
-        },
-        "scroll-horizontal-reverse": {
-          "0%": {
-            transform: "translateX(-100%)",
-          },
-          "100%": {
-            transform: "translateX(0)",
-          },
-        },
-        "scroll-horizontal-mobile-reverse": {
-          "0%": {
-            transform: "translateX(-200%)",
-          },
-          "100%": {
-            transform: "translateX(0)",
-          },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "scroll-horizontal-mobile": "scroll-horizontal-mobile 60s linear infinite",        // mobile, più lungo
-        "scroll-horizontal": "scroll-horizontal 16s linear infinite",   // desktop, più corto
-
-        "scroll-horizontal-mobile-reverse": "scroll-horizontal-mobile-reverse 60s linear infinite",        // mobile, più lungo
-        "scroll-horizontal-reverse": "scroll-horizontal-reverse 16s linear infinite",  
+        marquee: "marquee 45s linear infinite",
       },
     },
   },

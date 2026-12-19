@@ -2,54 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL. The palette comes from the logo: cream, ink and gold.
 */
 
 @layer base {
   :root {
-    --background: 36 52% 91%;
+    color-scheme: light;
+
+    --background: 37 48% 92%;
     --foreground: 200 33% 9%;
 
-    --card: 36 40% 95%;
+    --card: 38 55% 96%;
     --card-foreground: 200 33% 9%;
 
-    --popover: 36 52% 91%;
+    --popover: 38 55% 96%;
     --popover-foreground: 200 33% 9%;
 
     --primary: 200 33% 9%;
-    --primary-foreground: 36 52% 91%;
+    --primary-foreground: 37 48% 94%;
 
     --primary-hover: 200 33% 15%;
 
-    --secondary: 24 20% 65%;
+    --secondary: 34 30% 86%;
     --secondary-foreground: 200 33% 9%;
 
-    --muted: 36 30% 85%;
-    --muted-foreground: 200 15% 40%;
+    --muted: 35 32% 87%;
+    --muted-foreground: 200 12% 36%;
 
-    --accent: 39 78% 46%;
+    /* Gold, dark enough to read as text on cream. */
+    --accent: 36 82% 36%;
     --accent-foreground: 0 0% 100%;
-    --accent-hex: #D2931A;
     --accent-highlight: 40 59% 71%;
-    --accent-highlight-hex: #E1C48B;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 24 20% 78%;
-    --input: 24 20% 78%;
-    --ring: 200 33% 9%;
+    --border: 30 22% 80%;
+    --input: 30 22% 80%;
+    --ring: 36 82% 36%;
 
     --radius: 0.75rem;
 
-    /* Custom tokens inspired by logo palette */
-    --gradient-primary: linear-gradient(135deg, hsl(200 33% 9%) 0%, hsl(200 33% 18%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(36 52% 91%) 0%, hsl(36 40% 95%) 100%);
-    --shadow-soft: 0 4px 6px -1px hsl(200 33% 9% / 0.05), 0 2px 4px -1px hsl(200 33% 9% / 0.03);
-    --shadow-medium: 0 10px 15px -3px hsl(200 33% 9% / 0.08), 0 4px 6px -2px hsl(200 33% 9% / 0.03);
-    --shadow-large: 0 20px 25px -5px hsl(200 33% 9% / 0.1), 0 10px 10px -5px hsl(200 33% 9% / 0.04);
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Code blocks and the contact panel stay dark in both themes. */
+    --code-background: 200 33% 9%;
+    --panel: 200 33% 9%;
+    --panel-foreground: 37 48% 94%;
+
+    --shadow-soft: 0 1px 2px hsl(200 33% 9% / 0.05), 0 2px 6px -2px hsl(200 33% 9% / 0.06);
+    --shadow-medium: 0 2px 4px hsl(200 33% 9% / 0.04), 0 10px 24px -8px hsl(200 33% 9% / 0.14);
+    --shadow-large: 0 4px 8px hsl(200 33% 9% / 0.04), 0 24px 48px -16px hsl(200 33% 9% / 0.22);
 
     --sidebar-background: 36 40% 93%;
     --sidebar-foreground: 200 33% 9%;
@@ -62,44 +64,46 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 200 33% 9%;
-    --foreground: 36 52% 91%;
+    color-scheme: dark;
 
-    --card: 200 30% 12%;
-    --card-foreground: 36 52% 91%;
+    --background: 197 30% 7.5%;
+    --foreground: 37 40% 90%;
 
-    --popover: 200 33% 9%;
-    --popover-foreground: 36 52% 91%;
+    --card: 197 24% 10.5%;
+    --card-foreground: 37 40% 90%;
 
-    --primary: 36 52% 91%;
-    --primary-foreground: 200 33% 9%;
+    --popover: 197 24% 10.5%;
+    --popover-foreground: 37 40% 90%;
 
-    --primary-hover: 36 40% 85%;
+    --primary: 37 48% 90%;
+    --primary-foreground: 197 30% 8%;
 
-    --secondary: 200 20% 18%;
-    --secondary-foreground: 36 52% 91%;
+    --primary-hover: 37 40% 82%;
 
-    --muted: 200 20% 18%;
-    --muted-foreground: 24 15% 60%;
+    --secondary: 197 18% 15%;
+    --secondary-foreground: 37 40% 90%;
 
-    --accent: 39 78% 46%;
-    --accent-foreground: 0 0% 100%;
-    --accent-hex: #D2931A;
+    --muted: 197 18% 14%;
+    --muted-foreground: 33 14% 64%;
+
+    --accent: 40 76% 58%;
+    --accent-foreground: 197 30% 8%;
     --accent-highlight: 40 59% 71%;
-    --accent-highlight-hex: #E1C48B;
 
     --destructive: 0 62.8% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 200 20% 20%;
-    --input: 200 20% 20%;
-    --ring: 36 52% 91%;
+    --border: 197 16% 18%;
+    --input: 197 16% 18%;
+    --ring: 40 76% 58%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(36 52% 91%) 0%, hsl(24 20% 65%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(200 33% 9%) 0%, hsl(200 30% 12%) 100%);
-    --shadow-soft: 0 4px 6px -1px hsl(0 0% 0% / 0.2), 0 2px 4px -1px hsl(0 0% 0% / 0.15);
-    --shadow-medium: 0 10px 15px -3px hsl(0 0% 0% / 0.25), 0 4px 6px -2px hsl(0 0% 0% / 0.15);
-    --shadow-large: 0 20px 25px -5px hsl(0 0% 0% / 0.3), 0 10px 10px -5px hsl(0 0% 0% / 0.2);
+    --code-background: 197 26% 11%;
+    --panel: 197 24% 11%;
+    --panel-foreground: 37 40% 92%;
+
+    --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.3);
+    --shadow-medium: 0 2px 4px hsl(0 0% 0% / 0.25), 0 10px 24px -8px hsl(0 0% 0% / 0.5);
+    --shadow-large: 0 4px 8px hsl(0 0% 0% / 0.25), 0 24px 48px -16px hsl(0 0% 0% / 0.6);
 
     --sidebar-background: 200 33% 9%;
     --sidebar-foreground: 36 52% 91%;
@@ -117,8 +121,26 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  /* The root gets the background too, so overscroll and the area behind
+     Safari's toolbars match the page instead of showing white or black. */
+  html {
+    @apply bg-background;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.25);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   /* Logo videos should read as gifs: never show webkit's play overlay. */
@@ -133,61 +155,61 @@ All colors MUST be HSL.
   }
 }
 
+@layer components {
+  /* The logo animation is drawn in ink. In dark mode the colours are
+     inverted, so the ink turns cream and the gold stays gold. */
+  .dark .logo-animation {
+    filter: invert(1) hue-rotate(180deg) sepia(0.12);
+  }
+
+  /* Client logos in one quiet tone, so mixed brand colours don't compete. */
+  .client-logo {
+    filter: grayscale(1) contrast(1.1);
+    opacity: 0.62;
+    mix-blend-mode: multiply;
+  }
+
+  .dark .client-logo {
+    filter: grayscale(1) brightness(0) invert(1);
+    opacity: 0.55;
+    mix-blend-mode: normal;
+  }
+
+  /* A logo knocked out of a filled shape would turn into a solid block
+     above, so in dark mode it is inverted instead. */
+  .dark .client-logo-knockout {
+    filter: grayscale(1) invert(1) contrast(2.4);
+    opacity: 0.6;
+    mix-blend-mode: screen;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+  }
+}
+
 @layer utilities {
   .pause {
     animation-play-state: paused;
   }
 
-  @keyframes accent-shimmer {
-    from {
-      background-position: 0% 50%;
-    }
-    to {
-      background-position: 200% 50%;
-    }
+  .text-balance {
+    text-wrap: balance;
   }
 
-  @keyframes accent-scan {
-    0% { --scan-x: -100%; }
-    100% { --scan-x: 200%; }
+  .text-pretty {
+    text-wrap: pretty;
   }
 
-  .text-accent-shimmer {
-    --scan-width: 22%;
-    --scan-x: -100%;
-    background-image:
-      radial-gradient(circle at 50% 50%, hsl(var(--accent-highlight)) 99%, transparent 100%),
-      radial-gradient(circle at 50% 50%, hsl(var(--accent-highlight)) 99%, transparent 100%),
-      linear-gradient(90deg, hsl(var(--accent-highlight)) 0 100%),
-      linear-gradient(90deg, hsl(var(--accent)) 0 100%);
-    background-size:
-      var(--scan-width) var(--scan-width),
-      var(--scan-width) var(--scan-width),
-      var(--scan-width) 100%,
-      100% 100%;
-    background-position:
-      var(--scan-x) 50%,
-      var(--scan-x) 50%,
-      var(--scan-x) 50%,
-      50% 50%;
-    background-repeat: no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    will-change: background-position;
-    animation: accent-scan 12s linear infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .text-accent-shimmer {
-      animation: none;
-      background-position: 50% 50%;
-    }
+  /* Fades the ends of a horizontal strip. */
+  .fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   }
 
   @keyframes live-pulse {
     0%, 100% {
-      background-color: #000;
+      background-color: hsl(var(--foreground));
       box-shadow: 0 0 0 0 hsl(var(--accent) / 0);
     }
     50% {

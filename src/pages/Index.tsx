@@ -1,28 +1,25 @@
+import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
 import Clients from "@/components/Clients";
+import Projects from "@/components/Projects";
 import About from "@/components/About";
+import Writing from "@/components/Writing";
 import Contact from "@/components/Contact";
-import TabSwitcher from "@/components/TabSwitcher";
+import SiteFooter from "@/components/SiteFooter";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
-      <TabSwitcher />
-      <Hero />
-      <Clients />
-      <Projects />
-      <Skills />
-      <About />
-      <Contact />
-      
-      {/* Footer */}
-      <footer className="py-8 border-t border-border bg-muted/30">
-        <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <p>© 2024 iOS Developer Portfolio. Built with passion.</p>
-        </div>
-      </footer>
+    <div className="min-h-screen overflow-x-clip">
+      <SiteHeader />
+      <main>
+        <Hero />
+        <Clients />
+        <Projects />
+        <About />
+        <Writing />
+        <Contact />
+      </main>
+      <SiteFooter />
     </div>
   );
 };
