@@ -157,9 +157,16 @@ All colors MUST be HSL. The palette comes from the logo: cream, ink and gold.
 
 @layer components {
   /* The logo animation is drawn in ink. In dark mode the colours are
-     inverted, so the ink turns cream and the gold stays gold. */
+     inverted, so the ink turns cream and the gold stays gold, then dimmed
+     to sit at the text's brightness instead of glaring white. */
   .dark .logo-animation {
-    filter: invert(1) hue-rotate(180deg) sepia(0.12);
+    filter: invert(1) hue-rotate(180deg) sepia(0.3) brightness(0.78);
+  }
+
+  /* The gold glow behind the logo is half as strong in dark mode, where
+     gold on near-black reads much brighter. */
+  .dark .logo-glow {
+    opacity: 0.45;
   }
 
   /* Client logos in one quiet tone, so mixed brand colours don't compete. */

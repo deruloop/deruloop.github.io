@@ -27,7 +27,7 @@ const Hero = () => {
               box, so no edge of the hero can cut it off. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,hsl(var(--accent)/0.14),hsl(var(--accent)/0.05)_42%,transparent_68%)]"
+            className="logo-glow pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,hsl(var(--accent)/0.14),hsl(var(--accent)/0.05)_42%,transparent_68%)]"
           />
           <LogoAnimation className="h-48 w-48 sm:h-56 sm:w-56 md:h-80 md:w-80 lg:h-96 lg:w-96" />
         </div>
