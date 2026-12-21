@@ -9,9 +9,11 @@ const Contact = () => {
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 pb-16 md:pb-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="relative overflow-hidden rounded-[2rem] bg-panel px-6 py-12 text-panel-foreground shadow-large dark:ring-1 dark:ring-border sm:px-12 md:py-16">
+          {/* A gradient, not a blurred circle: Safari draws blur in tiles and
+              clips them square inside a rounded panel. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/25 blur-3xl"
+            className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] bg-[radial-gradient(closest-side,hsl(var(--accent)/0.28),hsl(var(--accent)/0.1)_45%,transparent)]"
           />
           <div className="relative grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end">
             <div>

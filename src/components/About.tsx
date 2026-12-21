@@ -18,12 +18,12 @@ const skills = [
 const About = () => {
   return (
     <section id="about" aria-labelledby="about-title" className="scroll-mt-16 border-y border-border/70 bg-card/40 py-16 md:py-24">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-16">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center md:gap-12 lg:gap-16">
         <div className="overflow-hidden rounded-[1.75rem] border border-border/80 bg-muted shadow-medium">
           <img
             src="/about-photo.jpg"
             alt="Cristiano Calicchia"
-            className="aspect-[16/10] h-full w-full object-cover object-center lg:aspect-[4/3]"
+            className="aspect-[4/3] h-full w-full object-cover object-center md:aspect-[4/5]"
             loading="lazy"
           />
         </div>
