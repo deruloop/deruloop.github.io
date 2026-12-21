@@ -23,7 +23,7 @@ const About = () => {
           <img
             src="/about-photo.jpg"
             alt="Cristiano Calicchia"
-            className="aspect-[4/3] h-full w-full object-cover object-center md:aspect-[4/5]"
+            className="aspect-[4/3] h-full w-full object-cover object-center md:aspect-square"
             loading="lazy"
           />
         </div>
